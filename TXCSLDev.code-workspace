@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"name": "SampleProject",
+			"path": "SampleProject"
+		},
+		{
+			"name": "TXCSL",
+			"path": "."
+		},
+		{
+			"name": "TXLib",
+			"path": "../libs/TXLib"
+		}
+	],
+	"settings": {}
+}
