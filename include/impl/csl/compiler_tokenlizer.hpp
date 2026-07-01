@@ -29,6 +29,8 @@ class Compiler::Tokenlizer_impl {
 	// *"State Machine Soup"*
 	//                     -- Said TX_Jerry
 
+	// this class is more likely a Lexer instead of a tokenlizer
+
 public:
 	Tokenlizer_impl(
 	    std::string_view source, tx::u32 sourceOffset, std::span<const Bracket_impl> bracketBuffer, // read only data
@@ -88,7 +90,7 @@ private:
 	static OperationType_impl getOperationType_impl(char c);
 
 	static bool isNumber_impl(char c) {
-		return tx::inRange(c, '0', '9') || c == '-';
+		return tx::inRange(c, '0', '9');
 	}
 	static bool isNumberBody_impl(char c) {
 		return tx::inRange(c, '0', '9') || c == '.';

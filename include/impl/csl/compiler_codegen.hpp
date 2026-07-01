@@ -350,8 +350,8 @@ private:
 	    tx::u8 vala,
 	    tx::u8 valb);
 	tx::u8 makeValueID_impl(tx::u8 index, bool isFromBuffer, bool isVariableBuffer = false) {
-		return tx::bit::setted(
-		    tx::bit::setted(index, tx::u8{ 0x80 }, isFromBuffer),
+		return tx::bit::set_copy(
+		    tx::bit::set_copy(index, tx::u8{ 0x80 }, isFromBuffer),
 		    tx::u8{ 0x40 }, isVariableBuffer);
 	}
 };

@@ -10,5 +10,5 @@
  * 2. constant merge / constant pre-compute - LOW PRIORITY (Optimization)
  * 3. special case of a major expr only having 1 or 2 entry (Optimization)
  * 4. negative number and operator- ambiguity - IMPORTANT
- * 5. Error handling
+ * 5. Error handling - IMPORTANT
  */

@@ -5,12 +5,14 @@ set(src "${CMAKE_SOURCE_DIR}/src")
 set(TXCSL "${CMAKE_SOURCE_DIR}/..")
 
 add_subdirectory(${TXCSL} "${CMAKE_BINARY_DIR}/TXCSL")
-set(CMakeUtils "${TXLib}/TXCMakeUtils")
+set(CMakeUtils "${TXLib_SOURCE_DIR}/TXCMakeUtils")
 
 include("${CMakeUtils}/optimization.cmake")
 include("${CMakeUtils}/link_dir_to_bin.cmake")
 
 project(TXCSL)
+
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # dependencies
 
@@ -25,7 +27,7 @@ target_include_directories(TXProject PRIVATE
 )
 
 # project settings
-target_compile_features(TXProject PUBLIC cxx_std_20)
+target_compile_features(TXProject PUBLIC cxx_std_23)
 
 # dependencies
 target_link_libraries(TXProject PRIVATE 

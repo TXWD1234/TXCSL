@@ -11,13 +11,13 @@ include("${CMAKE_CURRENT_SOURCE_DIR}/add_txlib.cmake")
 # dependencies
 tx_add_txlib(
 	LOCAL_DIR
-		/home/TX_Jerry/Programming/dev/libs/TXLib
+		/home/TX_Jerry/temp/TXLibBranchMain/TXLib
 	COMPONENTS
 		TXMath
 		TXData
 		TXUtility
 )
-set(CMakeUtils "${TXLib}/TXCMakeUtils")
+set(CMakeUtils "${TXLib_SOURCE_DIR}/TXCMakeUtils")
 
 include("${CMakeUtils}/optimization.cmake")
 include("${CMakeUtils}/link_dir_to_bin.cmake")
@@ -42,10 +42,10 @@ target_include_directories(TXCSL PUBLIC
 )
 
 # project settings
-target_compile_features(TXCSL PUBLIC cxx_std_20)
+target_compile_features(TXCSL PUBLIC cxx_std_23)
 
 # dependencies
-target_link_libraries(TXCSL PUBLIC 
+target_link_libraries(TXCSL PUBLIC
 	TXMath
 	TXData
 	TXUtility
@@ -55,5 +55,5 @@ target_link_libraries(TXCSL PUBLIC
 tx_add_release_ops(TXCSL)
 
 if(NOT ${CMAKE_CURRENT_SOURCE_DIR} STREQUAL ${CMAKE_SOURCE_DIR})
-	set(TXLib "${TXLib}" PARENT_SCOPE)
+	set(TXLib_SOURCE_DIR "${TXLib_SOURCE_DIR}" PARENT_SCOPE)
 endif()

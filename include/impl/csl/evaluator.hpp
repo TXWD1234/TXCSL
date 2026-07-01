@@ -93,7 +93,7 @@ private:
 		// helper for decoding the command
 
 		tx::u8 valueIdGetIndex(tx::u8 valueId) {
-			return tx::bit::erased(valueId, tx::u8{ 0xC0 }); // 0x80 | 0x40
+			return tx::bit::erase_copy(valueId, tx::u8{ 0xC0 }); // 0x80 | 0x40
 		}
 		bool valueIdIsFromBuffer(tx::u8 valueId) {
 			return tx::bit::contains_all(valueId, tx::u8{ 0x80 });

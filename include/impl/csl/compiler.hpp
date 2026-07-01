@@ -34,8 +34,9 @@ class Compiler {
 	/**
 	 * The compilation pipeline flow is:
 	 * 1. create bracket structure
-	 * 2. tokenlize (only the top layer)
-	 * 3. codegen
+	 * 2. tokenlize (only the top layer) (Lexer)
+	 * 3. parse (handle unary operators, functions)
+	 * 4. codegen
 	 * 		- when encountered a token of type `Expression`, goto setp 2
 	 * 
 	 * The process of nested expressions will be lazy,
@@ -48,7 +49,8 @@ class Compiler {
 	 * 1. Raw string
 	 * 2. BracketParser - compose bracket structure
 	 * 3. Tokenlizer    - tokenlize raw string. identify and convert value
-	 * 4. CodeGen       - transform tokens into instructions, flatten the operation tree
+	 * 4. Parser        - parse the tokens to handle token combinations such as unary operators and functions
+	 * 5. CodeGen       - transform tokens into instructions, flatten the operation tree
 	 */
 
 public:
@@ -108,8 +110,46 @@ private:
 	class Tokenlizer_impl;
 
 
+	// ======== Parser ========
+
+	class Parser_impl {
+		/**
+		 * This entire class object is responsible for only one operation
+		 * *you should not call `run()` multiple times.*
+		 * The correct pipeline flow is:
+		 * 1. create buffer
+		 * 2. create an object
+		 * 3. call run()
+		 * 4. use buffer
+		 * 
+		 * The entire class is a state machine. There will be a lot "global" function call within the scope of the class object
+		 */
+
+		/**
+		 * This class will process the token buffer inplace, after everytime the tokenlizer is called
+		 * It will handle token combinations such as unary operator and functions
+		 */
+
+		/**
+		 * Main Logic Design:
+		 * Following the STL 2 pointer approach: dest and cur
+		 */
+	public:
+		// need vector here for possible expansion
+		Parser_impl(std::vector<Token_impl>& tokenBuffer, tx::u32 begin)
+		    : m_tokenBuffer(tokenBuffer), m_begin(begin) {
+		}
+
+
+
+	private:
+		std::vector<Token_impl>& m_tokenBuffer;
+		tx::u32 m_begin;
+	};
+
+
 	// ======== CodeGen ========
 
 	class CodeGen_impl;
 };
-}
+} // namespace tx::csl
